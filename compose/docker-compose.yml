@@ -2,7 +2,7 @@
 # Ports: primary 5440, replica 5441, restored instance 5442 (started on demand by the PITR script).
 services:
   primary:
-    image: postgres:18
+    image: postgres:19
     container_name: pg-primary
     environment:
       POSTGRES_PASSWORD: postgres
@@ -39,7 +39,7 @@ services:
       retries: 20
 
   replica:
-    image: postgres:18
+    image: postgres:19
     container_name: pg-replica
     depends_on:
       primary: { condition: service_healthy }
